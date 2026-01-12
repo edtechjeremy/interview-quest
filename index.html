@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Quest - Level Up Your Skills!</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Persistent Stats Bar -->
+    <div class="stats-bar">
+        <div class="streak-display">
+            <span class="fire-icon">🔥</span>
+            <span class="streak-count">0</span>
+        </div>
+        <div class="xp-display">
+            <div class="level-badge">Rookie</div>
+            <div class="xp-progress">
+                <div class="xp-bar">
+                    <div class="xp-bar-fill"></div>
+                </div>
+                <div class="xp-text">0 / 100 XP</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="home-screen" class="screen active">
+        <div class="container">
+            <h1 class="app-title">Interview Quest</h1>
+            <p class="app-subtitle">Practice daily, level up, ace your interviews! 🚀</p>
+
+            <!-- Quick Stats -->
+            <div class="stats-summary">
+                <div class="stat-item">
+                    <div class="stat-value" id="total-answered">0</div>
+                    <div class="stat-label">Questions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="total-badges">0</div>
+                    <div class="stat-label">Badges</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="user-level">1</div>
+                    <div class="stat-label">Level</div>
+                </div>
+            </div>
+
+            <!-- Category Cards with Progress Rings -->
+            <div class="lesson-grid">
+                <div class="lesson-card" data-category="behavioral">
+                    <svg class="progress-ring" width="100" height="100">
+                        <circle class="progress-ring-bg" cx="50" cy="50" r="45" />
+                        <circle class="progress-ring-fill" cx="50" cy="50" r="45" />
+                    </svg>
+                    <div class="lesson-content">
+                        <div class="lesson-icon">💬</div>
+                        <h3 class="lesson-title">Behavioral</h3>
+                        <p class="lesson-progress">0/15</p>
+                    </div>
+                </div>
+
+                <div class="lesson-card" data-category="technical">
+                    <svg class="progress-ring" width="100" height="100">
+                        <circle class="progress-ring-bg" cx="50" cy="50" r="45" />
+                        <circle class="progress-ring-fill" cx="50" cy="50" r="45" />
+                    </svg>
+                    <div class="lesson-content">
+                        <div class="lesson-icon">💻</div>
+                        <h3 class="lesson-title">Technical</h3>
+                        <p class="lesson-progress">0/20</p>
+                    </div>
+                </div>
+
+                <div class="lesson-card" data-category="situational">
+                    <svg class="progress-ring" width="100" height="100">
+                        <circle class="progress-ring-bg" cx="50" cy="50" r="45" />
+                        <circle class="progress-ring-fill" cx="50" cy="50" r="45" />
+                    </svg>
+                    <div class="lesson-content">
+                        <div class="lesson-icon">🎭</div>
+                        <h3 class="lesson-title">Situational</h3>
+                        <p class="lesson-progress">0/12</p>
+                    </div>
+                </div>
+
+                <div class="lesson-card" data-category="strengths">
+                    <svg class="progress-ring" width="100" height="100">
+                        <circle class="progress-ring-bg" cx="50" cy="50" r="45" />
+                        <circle class="progress-ring-fill" cx="50" cy="50" r="45" />
+                    </svg>
+                    <div class="lesson-content">
+                        <div class="lesson-icon">⭐</div>
+                        <h3 class="lesson-title">Strengths</h3>
+                        <p class="lesson-progress">0/10</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges Section -->
+            <div class="badges-section">
+                <h2 class="section-title">Achievements</h2>
+                <div class="badge-grid" id="badge-grid">
+                    <!-- Badges will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lesson Screen -->
+    <div id="lesson-screen" class="screen">
+        <div class="lesson-header">
+            <button class="back-button" id="back-button">←</button>
+            <div class="lesson-progress-container">
+                <div class="lesson-progress-bar">
+                    <div class="lesson-progress-fill"></div>
+                </div>
+                <div class="lesson-progress-text">Question <span id="current-q">1</span> of <span id="total-q">5</span></div>
+            </div>
+        </div>
+
+        <div class="question-container">
+            <div class="category-badge" id="lesson-category">Behavioral</div>
+            <h2 class="question-text" id="question-text">Loading question...</h2>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-primary btn-got-it" id="btn-got-it">
+                <span class="btn-emoji">💪</span>
+                <span class="btn-text">Got it!</span>
+            </button>
+            <button class="btn-secondary btn-need-help" id="btn-need-help">
+                <span class="btn-emoji">🤔</span>
+                <span class="btn-text">Need help</span>
+            </button>
+        </div>
+
+        <!-- Help Panel (hidden by default) -->
+        <div class="help-panel" id="help-panel">
+            <div class="help-content">
+                <div class="hint-section">
+                    <h4>💡 Hint</h4>
+                    <p class="hint-text" id="hint-text"></p>
+                </div>
+                <div class="sample-section">
+                    <h4>📝 Sample Answer</h4>
+                    <p class="sample-text" id="sample-text"></p>
+                </div>
+            </div>
+            <button class="btn-continue" id="btn-continue">Continue</button>
+        </div>
+    </div>
+
+    <!-- Lesson Complete Screen -->
+    <div id="complete-screen" class="screen">
+        <div class="complete-container">
+            <div class="trophy-icon">🏆</div>
+            <h1 class="complete-title">Lesson Complete!</h1>
+            <p class="complete-subtitle">Amazing work! Keep it up! 🎉</p>
+
+            <div class="session-stats">
+                <div class="session-stat">
+                    <div class="session-stat-value" id="session-xp">50</div>
+                    <div class="session-stat-label">XP Earned</div>
+                </div>
+                <div class="session-stat">
+                    <div class="session-stat-value" id="session-questions">5/5</div>
+                    <div class="session-stat-label">Correct</div>
+                </div>
+            </div>
+
+            <div class="new-badges" id="new-badges">
+                <!-- New badges will appear here -->
+            </div>
+
+            <button class="btn-home" id="btn-home">Continue</button>
+        </div>
+    </div>
+
+    <!-- Celebration Overlay -->
+    <div class="celebration-overlay" id="celebration-overlay">
+        <div class="xp-popup" id="xp-popup">+10 XP</div>
+    </div>
+
+    <!-- Level Up Modal -->
+    <div class="modal" id="level-up-modal">
+        <div class="modal-content level-up-content">
+            <div class="level-up-icon">⭐</div>
+            <h2 class="level-up-title">Level Up!</h2>
+            <div class="new-level" id="new-level">Level 2</div>
+            <div class="new-level-title" id="new-level-title">Novice</div>
+            <button class="btn-modal-close" id="btn-level-close">Awesome!</button>
+        </div>
+    </div>
+
+    <!-- Badge Unlock Modal -->
+    <div class="modal" id="badge-modal">
+        <div class="modal-content badge-content">
+            <div class="badge-icon-large" id="badge-icon-large">🏆</div>
+            <h2 class="badge-name" id="badge-name">Achievement Unlocked!</h2>
+            <p class="badge-description" id="badge-description">You did something amazing!</p>
+            <button class="btn-modal-close" id="btn-badge-close">Nice!</button>
+        </div>
+    </div>
+
+    <!-- Canvas for Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="questions.js"></script>
+    <script src="sounds.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
